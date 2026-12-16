@@ -10,8 +10,8 @@
 #define EXTERNAL_BTN 27
 #endif
 
-//#define DEVICE_ROLE_BASE
-#define DEVICE_ROLE_NODE
+#define DEVICE_ROLE_BASE
+//#define DEVICE_ROLE_NODE
 
 #include <WiFi.h>
 #include <esp_now.h>

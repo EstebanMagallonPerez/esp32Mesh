@@ -82,6 +82,15 @@ void queryDiscoveredState(const String& macText) {
     );
 }
 
+void printDiscoveredStates() {
+    Serial.printf("MESH_STATES_BEGIN|%u\n", discoveredCount);
+
+    for (uint8_t i = 0; i < discoveredCount; i++)
+        printDiscoveredState(discoveredDevices[i], discoveredStates[i]);
+
+    Serial.printf("MESH_STATES_END|%u\n", discoveredCount);
+}
+
 void detectMesh() {
     if (discoveryRunning)
         return;
@@ -167,8 +176,10 @@ void handleSerialCommand(String command) {
     command.trim();
     if (command.length() == 0)
         return;
-
-    if (command == "DISCOVER")
+    if( command == "STATE")
+        // Grabs the stored state from the Base device and prints it to the serial console
+        printDiscoveredStates();
+    else if (command == "DISCOVER")
         detectMesh();
     else if (command == "STATUS")
         printStatus();
